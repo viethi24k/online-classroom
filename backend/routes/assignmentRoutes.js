@@ -1,0 +1,10 @@
+const r = require('express').Router();
+const a = require('../controllers/assignmentController');
+const { protect, role } = require('../middleware/auth');
+r.use(protect);
+r.post('/courses/:id/assignments', role('teacher'), a.create);
+r.get('/courses/:id/assignments', a.list);
+r.post('/assignments/:id/submit', role('student'), a.submit);
+r.put('/assignments/:id/grade', role('teacher'), a.grade);
+r.get('/my/grades', role('student'), a.myGrades);
+module.exports = r;

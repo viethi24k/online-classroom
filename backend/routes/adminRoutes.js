@@ -1,0 +1,10 @@
+const r = require('express').Router();
+const a = require('../controllers/adminController');
+const { protect, role } = require('../middleware/auth');
+r.use(protect, role('admin'));
+r.get('/users', a.users);
+r.put('/users/:id/lock', a.toggleLock);
+r.post('/categories', a.createCategory);
+r.put('/categories/:id', a.updateCategory);
+r.delete('/categories/:id', a.deleteCategory);
+module.exports = r;

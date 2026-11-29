@@ -1,0 +1,17 @@
+const r = require('express').Router();
+const c = require('../controllers/courseController');
+const a = require('../controllers/adminController');
+const { protect, role } = require('../middleware/auth');
+r.use(protect);
+r.get('/categories', a.categories);
+r.get('/courses/mine', role('teacher'), c.mine);
+r.get('/courses', c.list);
+r.get('/courses/:id', c.get);
+r.post('/courses', role('teacher'), c.create);
+r.put('/courses/:id', role('teacher', 'admin'), c.update);
+r.delete('/courses/:id', role('teacher', 'admin'), c.remove);
+r.post('/courses/:id/materials', role('teacher'), c.addMaterial);
+r.post('/courses/:id/enroll', role('student'), c.enroll);
+r.get('/courses/:id/students', role('teacher'), c.students);
+r.get('/my/courses', role('student'), c.myCourses);
+module.exports = r;
